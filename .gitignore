@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+dist
+.env*
+npm-debug.log*
+*.tsbuildinfo
+storage/
+*.zip
+*.png
+.playwright-mcp/

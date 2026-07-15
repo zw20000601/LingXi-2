@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #F6FAFF;
+  --card: #FFFFFF;
+  --foreground: #0F172A;
+  --muted: #64748B;
+  --line: #E2E8F0;
+  --accent: #1677FF;
+  --accent-soft: #EAF4FF;
+  --success: #22C55E;
+  --failure: #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(22, 119, 255, 0.08), transparent 28%),
+    radial-gradient(circle at 86% 8%, rgba(22, 119, 255, 0.06), transparent 30%),
+    linear-gradient(180deg, #FFFFFF 0%, #F6FAFF 42%, #F6FAFF 100%);
+  color: var(--foreground);
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(22, 119, 255, 0.18);
+}
+
+a {
+  text-decoration: none;
+}
+
+.panel {
+  border: 1px solid #E2E8F0;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 50px rgba(22, 119, 255, 0.08);
+}
+
+.soft-panel {
+  border: 1px solid #E2E8F0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(234, 244, 255, 0.86));
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.18);
+}
+
+.task-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #E2E8F0;
+}
+
+.task-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+@layer components {
+  .large-card {
+    @apply panel rounded-2xl p-6;
+  }
+
+  .standard-card {
+    @apply panel rounded-xl p-5;
+  }
+
+  .compact-card {
+    @apply panel rounded-xl p-4;
+  }
+
+  .sidebar-card {
+    @apply panel rounded-xl p-[18px];
+  }
+
+  .page-title {
+    @apply text-4xl font-bold leading-[44px] tracking-tight text-ink;
+  }
+
+  .section-title {
+    @apply text-[22px] font-semibold leading-[30px] text-ink;
+  }
+
+  .card-title {
+    @apply text-base font-semibold leading-6 text-ink;
+  }
+
+  .body-copy {
+    @apply text-sm leading-[22px] text-muted;
+  }
+
+  .meta-copy {
+    @apply text-[13px] leading-5 text-muted;
+  }
+}
